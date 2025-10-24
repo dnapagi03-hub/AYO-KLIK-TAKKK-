@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Chagiya, 24th</title>
+<style>
+:root{
+  --bg1:#e9f6ff;
+  --bg2:#dff3ff;
+  --card:#ffffff;
+  --accent:#7fb3ff;
+  --muted:#6b7b8f;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--bg1),var(--bg2));font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#123;}
+.wrap{width:94vw;max-width:980px;padding:18px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 12px 40px rgba(12,35,60,0.08);overflow:hidden;position:relative;}
+.front{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;height:520px;}
+h1{margin:0;font-size:28px;color:#0b3b66;text-align:center}
+.btn{background:linear-gradient(90deg,#4f92ff,#83c1ff);color:white;padding:12px 18px;border-radius:999px;border:0;font-weight:700;cursor:pointer;box-shadow:0 8px 30px rgba(79,146,255,0.18)}
+.small{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+.slideshow{width:100%;position:relative;height:420px;border-radius:12px;overflow:hidden;background:linear-gradient(120deg,#cfeeff,#e8f7ff);display:none;align-items:center;justify-content:center;margin-top:18px}
+.slides{display:flex;height:100%;width:100%;transition:transform 700ms cubic-bezier(.2,.9,.2,1);}
+.slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:12px}
+.slide img{max-width:100%;max-height:100%;object-fit:cover;border-radius:10px;box-shadow:0 8px 30px rgba(8,30,50,0.12)}
+.content{padding:26px;display:none;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.content.show{display:flex;animation:fadeIn 600ms ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.balloon{position:absolute;left:50%;transform:translateX(-50%);bottom:-120px;pointer-events:none;opacity:0.95}
+.balloon svg{width:70px;height:110px}
+#confetti{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.footer{padding:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);text-align:center;font-weight:600;color:#0b3b66}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="card">
+    <canvas id="confetti"></canvas>
+    <div class="front" id="front">
+      <h1>💖 Happy Birthday Chagiya, 24th 💖</h1>
+      <button id="openBtn" class="btn">💌 Buka surat dari si CANTIK 💕</button>
+      <div class="small">Klik tombol untuk memulai ucapan, musik, dan balon terbang 🎈</div>
+    </div>
+
+    <div class="slideshow" id="slideshow" aria-hidden="true">
+      <div class="slides" id="slides"></div>
+    </div>
+
+    <div class="content" id="message" aria-hidden="true">
+      <h2>Hai Chagiya~ 🎂</h2>
+      <p style="max-width:760px">Selamat ulang tahun yaa <strong>TAQQQ</strong> yang kadang ngeselin tapi selalu bikin rindu 😜</p>
+      <div style="text-align:left;max-width:720px;line-height:1.6;color:#234">
+        <p>Semoga umur 24 ini:</p>
+        <ul style="text-align:left">
+          <li>💫 Tambah sayang sama aku (itu wajib, no nego)</li>
+          <li>💫 Tambah dewasa, tapi jangan sampai berhenti lucu</li>
+          <li>💫 Tambah rezekinya, biar bisa traktir aku lebih sering 😝</li>
+          <li>💫 Tambah bahagia, bareng aku tentunya 💕</li>
+        </ul>
+        <p>Kamu itu seperti Wi-Fi... Kadang sinyalnya hilang, tapi aku tetap nggak bisa hidup tanpa kamu 📶💘</p>
+        <p>Sekarang… nyalain dulu lagunya ya, biar suasananya makin mantap! 🎶</p>
+      </div>
+      <div style="font-weight:700;color:#0b3b66;margin-top:8px">💖 Selamat Ulang Tahun, Okta Andika Losa! 💖</div>
+    </div>
+
+    <div class="footer">Dibuat dengan cinta oleh si CANTIK 💕</div>
+  </div>
+</div>
+
+<script>
+const rawLinks = [
+"https://drive.google.com/uc?export=view&id=1bK-OLzP11lNSeRXpo5Ebxdphkv9ox9Vv",
+"https://drive.google.com/uc?export=view&id=1YrzuVRwaVlcd7VhuRedDq5ljfrv8rI2I",
+"https://drive.google.com/uc?export=view&id=1x3SKv46xhSwYxlCwgqGgUASJanFLgpWt",
+"https://drive.google.com/uc?export=view&id=1tK42kXJdNnwSJ3S8El7caMY5ThjlacPo",
+"https://drive.google.com/uc?export=view&id=1dm_JJ0YdR7-SJk2M1Ai1sSso0ICcJPk-",
+"https://drive.google.com/uc?export=view&id=1FtR0me0oWUerQSBy9vlTgVIikZzmSX6V",
+"https://drive.google.com/uc?export=view&id=1NcTMYaqiu3gbw2DJr5fgfOnC5Pjtkt-x",
+"https://drive.google.com/uc?export=view&id=18YIT1kTsoN_R3q2m-LvzFVFAX6hncG1R",
+"https://drive.google.com/uc?export=view&id=1mQTXUmwHl1xWL4juYr9m9FtiTOa1CE17",
+"https://drive.google.com/uc?export=view&id=1M6zT2N1aLxJYEgBh7ZeyXUQxVAPw4QTF",
+"https://drive.google.com/uc?export=view&id=1genBlya2623ccbCFrRfjqbU7epokuqoi",
+"https://drive.google.com/uc?export=view&id=1iTJcWq2ReKXg-4tl_Vs4tTgjgLdBC2FN",
+"https://drive.google.com/uc?export=view&id=1CTc0S_o-Z-Tz6k9fQMY7soSbmN8zyDmm",
+"https://drive.google.com/uc?export=view&id=1j6Gae_8zs02OsHx3fc_UunXfrGgDx8w1"
+];
+
+const slidesEl = document.getElementById('slides');
+rawLinks.forEach(src => {
+  const s = document.createElement('div');
+  s.className='slide';
+  const img = document.createElement('img');
+  img.src=src;
+  img.loading='lazy';
+  s.appendChild(img);
+  slidesEl.appendChild(s);
+});
+
+let index=0; const total=rawLinks.length;
+const slideshow=document.getElementById('slideshow');
+function goTo(i){
+  const width = slideshow.clientWidth;
+  slidesEl.style.transform='translateX('+-i*width+'px)';
+  index=i;
+}
+window.addEventListener('resize',()=>goTo(index));
+
+let autoTimer;
+function startSlideshow(){
+  slideshow.style.display='flex';
+  goTo(0);
+  autoTimer=setInterval(()=>{goTo((index+1)%total)},3200);
+}
+
+// YouTube
+const YT_VIDEO_ID="IzvZ0gOXiNA";
+var tag=document.createElement('script');
+tag.src="https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+var player;
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player('player',{height:'0',width:'0',videoId:YT_VIDEO_ID,playerVars:{'rel':0,'modestbranding':1,'playsinline':1}});
+}
+
+function spawnBalloons(){
+  const count=10
